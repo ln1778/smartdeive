@@ -1,0 +1,16 @@
+{
+  "targets": {
+    "build": {
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/smartrn/src/environments/environment.ts",
+              "with": "apps/smartrn/src/environments/environment.prod.ts"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

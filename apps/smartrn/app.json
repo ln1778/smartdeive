@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "smartrn",
+    "slug": "smartrn",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "scheme": "smartrn",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.smartrn.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.smartrn.app"
+    },
+    "web": {
+      "favicon": "./src/assets/favicon.png"
+    },
+    "plugins": [
+      "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "./src/assets/splash-icon.png"
+        }
+      ]
+    ]
+  }
+}

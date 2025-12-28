@@ -1,0 +1,7 @@
+import { GeneratorCallback, Tree } from '@nx/devkit';
+import { Schema } from './schema';
+export declare function expoInitGenerator(tree: Tree, schema: Schema): Promise<GeneratorCallback>;
+export declare function expoInitGeneratorInternal(host: Tree, schema: Schema): Promise<GeneratorCallback>;
+export declare function updateDependencies(host: Tree, schema: Schema): Promise<GeneratorCallback>;
+export default expoInitGenerator;
+//# sourceMappingURL=init.d.ts.map

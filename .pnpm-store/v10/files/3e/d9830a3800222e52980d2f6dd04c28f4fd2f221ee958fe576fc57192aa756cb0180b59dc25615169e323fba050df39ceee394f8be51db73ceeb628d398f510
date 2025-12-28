@@ -1,0 +1,57 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.babelRuntimeVersion = exports.testingLibraryReactNativeVersion = exports.reactNativeSvgVersion = exports.reactNativeSvgTransformerVersion = exports.reactNativeWebVersion = exports.metroVersion = exports.reactNativeVersion = exports.typesReactVersion = exports.reactDomVersion = exports.reactVersion = exports.jestExpoVersion = exports.expoMetroRuntimeVersion = exports.expoMetroConfigVersion = exports.babelPresetExpoVersion = exports.expoCliVersion = exports.expoSystemUiVersion = exports.expoStatusBarVersion = exports.expoSplashScreenVersion = exports.expoVersion = exports.reactNativeWebV53Version = exports.metroV53Version = exports.reactNativeV53Version = exports.typesReactV53Version = exports.reactDomV53Version = exports.reactV53Version = exports.jestExpoV53Version = exports.expoV53MetroRuntimeVersion = exports.expoV53MetroConfigVersion = exports.babelPresetExpoV53Version = exports.expoV53CliVersion = exports.expoV53SystemUiVersion = exports.expoV53StatusBarVersion = exports.expoV53SplashScreenVersion = exports.expoV53Version = exports.reactNativeWebV54Version = exports.metroV54Version = exports.reactNativeV54Version = exports.typesReactV54Version = exports.reactDomV54Version = exports.reactV54Version = exports.jestExpoV54Version = exports.expoV54MetroRuntimeVersion = exports.expoV54MetroConfigVersion = exports.babelPresetExpoV54Version = exports.expoV54CliVersion = exports.expoV54SystemUiVersion = exports.expoV54StatusBarVersion = exports.expoV54SplashScreenVersion = exports.expoV54Version = exports.nxVersion = void 0;
+exports.nxVersion = require('../../package.json').version;
+// Expo v54 versions (default for new projects)
+exports.expoV54Version = '~54.0.0';
+exports.expoV54SplashScreenVersion = '~31.0.11';
+exports.expoV54StatusBarVersion = '~3.0.8';
+exports.expoV54SystemUiVersion = '~6.0.8';
+exports.expoV54CliVersion = '~54.0.16';
+exports.babelPresetExpoV54Version = '~54.0.7';
+exports.expoV54MetroConfigVersion = '~54.0.9';
+exports.expoV54MetroRuntimeVersion = '~6.1.2';
+exports.jestExpoV54Version = '~54.0.13';
+exports.reactV54Version = '^19.1.0';
+exports.reactDomV54Version = '^19.1.0';
+exports.typesReactV54Version = '^19.1.0';
+exports.reactNativeV54Version = '0.81.5';
+exports.metroV54Version = '~0.83.0';
+exports.reactNativeWebV54Version = '~0.21.0';
+// Expo v53 versions (for existing workspaces)
+exports.expoV53Version = '~53.0.10';
+exports.expoV53SplashScreenVersion = '~0.30.9';
+exports.expoV53StatusBarVersion = '~2.2.3';
+exports.expoV53SystemUiVersion = '~5.0.8';
+exports.expoV53CliVersion = '~0.24.14'; // @expo/cli
+exports.babelPresetExpoV53Version = '~13.2.0';
+exports.expoV53MetroConfigVersion = '~0.20.14';
+exports.expoV53MetroRuntimeVersion = '~5.0.4';
+exports.jestExpoV53Version = '~53.0.7';
+exports.reactV53Version = '^19.0.0';
+exports.reactDomV53Version = '^19.0.0';
+exports.typesReactV53Version = '~19.0.10';
+exports.reactNativeV53Version = '0.79.3';
+exports.metroV53Version = '~0.82.4';
+exports.reactNativeWebV53Version = '~0.20.0';
+// Default exports point to v54 (latest)
+exports.expoVersion = exports.expoV54Version;
+exports.expoSplashScreenVersion = exports.expoV54SplashScreenVersion;
+exports.expoStatusBarVersion = exports.expoV54StatusBarVersion;
+exports.expoSystemUiVersion = exports.expoV54SystemUiVersion;
+exports.expoCliVersion = exports.expoV54CliVersion;
+exports.babelPresetExpoVersion = exports.babelPresetExpoV54Version;
+exports.expoMetroConfigVersion = exports.expoV54MetroConfigVersion;
+exports.expoMetroRuntimeVersion = exports.expoV54MetroRuntimeVersion;
+exports.jestExpoVersion = exports.jestExpoV54Version;
+exports.reactVersion = exports.reactV54Version;
+exports.reactDomVersion = exports.reactDomV54Version;
+exports.typesReactVersion = exports.typesReactV54Version;
+exports.reactNativeVersion = exports.reactNativeV54Version;
+exports.metroVersion = exports.metroV54Version;
+exports.reactNativeWebVersion = exports.reactNativeWebV54Version;
+// Shared versions (version-independent)
+exports.reactNativeSvgTransformerVersion = '~1.5.1';
+exports.reactNativeSvgVersion = '15.12.1';
+exports.testingLibraryReactNativeVersion = '~13.2.0';
+exports.babelRuntimeVersion = '~7.27.6';

@@ -18,8 +18,7 @@ This repository demonstrates a production-ready React monorepo with:
   - `@org/shop-feature-products` - Product listing feature (React)
   - `@org/shop-feature-product-detail` - Product detail feature (React)
   - `@org/shop-data` - Data access layer for shop features
-  - `@org/shop-shared-ui` - Shared UI components
-  - `@org/models` - Shared data models
+  - `@org/shop-shared-ui` - Shared UI components 
   - `@org/api-products` - API product service library
   - `@org/shared-test-utils` - Shared testing utilities
 
@@ -200,7 +199,7 @@ npx nx affected -t test                        # Test only affected projects
 ### Generate a new React application:
 
 ```bash
-npx nx g @nx/react:app my-app
+npx nx g @nx/react:app my-smartrn
 ```
 
 ### Generate a new React library:
