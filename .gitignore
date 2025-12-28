@@ -131,3 +131,6 @@ npm-debug.*
 web-build/
 cache/
 
+smartphp/logs
+vendor
+.travis.yml
