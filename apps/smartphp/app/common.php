@@ -14,7 +14,7 @@ function write_json($errcode, $msg = '', $datas = null)
     if (!empty($GLOBALS['response_request_token'])) {
         header("request_token: $GLOBALS[response_request_token]");
     }
-    $rsp = ['errcode' => $errcode, 'msg' => $msg, 'datas'=> $datas];
+    $rsp = ['code' => $errcode, 'msg' => $msg, 'datas'=> $datas];
     echo json_encode($rsp);
     LogManager::info('write_json',['errcode' => $errcode, 'msg' => $msg, 'params'=> request()->param()], '2', '3');
     MySettingMultipleSafetyCheckLock::releaseMultipleSafetyCheckLock();

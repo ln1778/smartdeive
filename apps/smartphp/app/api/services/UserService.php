@@ -1,31 +1,32 @@
 <?php
 // app/controller/UserController.php
-namespace app\api\controller;
-
-use app\BaseController;
+namespace app\api\services;
+ 
+use app\api\model\UserModel;
 use think\facade\Request;
 
-class UserController extends BaseController
+class UserService 
 {
     /**
      * 获取当前用户信息
      */
     public function profile()
     {
-        $userInfo = Request::userInfo;
+       
+        $userInfo = request()->userInfo;
         
         // 从数据库获取完整用户信息
         $user = $this->getUserById($userInfo['uid'] ?? 0);
         
         if (!$user) {
-            return json(['code' => 404, 'msg' => '用户不存在']);
+            return ['code' => 404, 'msg' => '用户不存在'];
         }
         
-        return json([
+        return [
             'code' => 200,
             'msg'  => '获取成功',
             'data' => $user
-        ]);
+        ];
     }
     
     /**
@@ -133,16 +134,13 @@ class UserController extends BaseController
     
     protected function getUserById($id)
     {
+        $user = UserModel::where('uid', $id)->field(['uid','username','created_at','status','role','login_count','nickname','avatar','phone','email'])
+                ->find();
+        if(!$user){
+           return null;
+        } 
         // 模拟数据
-        return [
-            'id'       => 1,
-            'username' => 'admin',
-            'nickname' => '管理员',
-            'email'    => 'admin@example.com',
-            'avatar'   => 'https://example.com/avatar.jpg',
-            'role'     => 'admin',
-            'create_time' => '2023-01-01 00:00:00',
-        ];
+        return  $user->toArray();
     }
     
     protected function updateUser($id, $data)

@@ -5,7 +5,9 @@ namespace app\middleware;
 use think\facade\Cache;
 use think\facade\Config;
 use think\Request;
-use think\Response;
+use think\Response; 
+use Firebase\JWT\JWT;
+use Firebase\JWT\Key;
 
 class AuthToken
 {
@@ -24,15 +26,13 @@ class AuthToken
         }
         
         // 获取 Token
-        $token = $this->getToken($request);
-        
+        $token = $this->getToken($request); 
         if (!$token) {
             return $this->jsonError('未提供访问令牌', 401);
         }
         
         // 验证 Token
-        $result = $this->validateToken($token, $jwtConfig);
-        
+        $result = $this->validateToken($token, $jwtConfig); 
         if (!$result['success']) {
             return $this->jsonError($result['message'], $result['code']);
         }
@@ -187,12 +187,10 @@ class AuthToken
      */
     private function validateToken(string $token, array $config): array
     {
+       
         try {
-            $decoded = \Firebase\JWT\JWT::decode(
-                $token, 
-                new \Firebase\JWT\Key($config['secret_key'], $config['algorithm'])
-            );
-            
+            $secret_key=$config['secret_key']; 
+         $decoded = JWT::decode($token, new Key(  $secret_key, $config['algorithm'])); 
             return [
                 'success' => true,
                 'data' => [
@@ -202,7 +200,7 @@ class AuthToken
                 ]
             ];
             
-        } catch (\Exception $e) {
+        } catch (\Exception $e) { 
             return [
                 'success' => false,
                 'message' => 'Token验证失败',

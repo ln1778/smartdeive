@@ -21,8 +21,11 @@ class Login extends BaseController
     }
     public function Loginout()
     {
-        $rs = $this->service->logout();
-        var_dump( $rs);
+        $rs = $this->service->logout(); 
+         write_json($rs['code']??401, $rs['msg']??'返回参数有误', $rs['data'] ?? []);
+    }
+    function refresh()  {
+            $rs = $this->service->refresh(); 
          write_json($rs['code']??401, $rs['msg']??'返回参数有误', $rs['data'] ?? []);
     }
 }

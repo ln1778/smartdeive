@@ -8,6 +8,8 @@ use think\facade\Request;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use think\Exception;
+use app\api\model\UserModel;
+
 
 class JwtService
 {
@@ -21,8 +23,8 @@ class JwtService
         $this->config = array_merge([
             'issuer' => 'smartphp',
             'audience' => 'smartphp',
-            'secret_key' => 'your-secret-key-here',
-            'algorithm' => 'HS256',
+            'secret_key' => env("JWT_SECRET_KEY"),
+            'algorithm' => env("algorithm") ||'HS256',
             'access_expire' => 7200, // 2小时
             'refresh_expire' => 604800, // 7天
             'blacklist_ttl' => 86400, // 黑名单保留24小时
@@ -202,7 +204,7 @@ class JwtService
     public function refreshToken(string $refreshToken): array
     {
         try {
-            $refreshKey = 'refresh_token:' . $refreshToken;
+            $refreshKey = 'refresh_token:' .  hash('sha256', $refreshToken);
             $refreshData = Cache::get($refreshKey);
 
             if (!$refreshData) {
@@ -222,13 +224,11 @@ class JwtService
             // 示例：
             // $userInfo = UserModel::find($userId)->toArray();
             // 暂时使用refreshData中的信息
-            $userInfo = [
-                'uid' => $userId,
-                'username' => $refreshData['username'] ?? '',
-                'email' => $refreshData['email'] ?? '',
-                'role' => $refreshData['role'] ?? 'user',
-            ];
-
+             $userInfo =UserModel::where('uid', $userId)->field(['uid','username','created_at','status','role','login_count','nickname','avatar','phone','email'])->toArray(); 
+    // 如果有额外的用户信息，也一并返回
+        if (isset($refreshData['user_info'])) {
+            $userInfo = array_merge($userInfo, $refreshData['user_info']);
+        }
             // 撤销旧的token
             if (isset($refreshData['jti'])) {
                 $this->revokeToken($refreshData['jti']);
@@ -298,7 +298,7 @@ class JwtService
     private function createRefreshToken(string $jti, int $userId): string
     {
         $refreshToken = $this->generateJti();
-        $refreshKey = 'refresh_token:' . $refreshToken;
+        $refreshKey = 'refresh_token:' . hash('sha256', $refreshToken);
      $refresh_expire=$this->config['refresh_expire'];
         $refreshData = [
             'jti' => $jti,
@@ -420,5 +420,13 @@ class JwtService
     private function getRefreshTokenKey(string $jti, int $userId): string
     {
         return 'jwt_refresh:' . $jti . ':' . $userId;
+    }
+        /**
+     * 获取刷新Token对应的数据
+     */
+    public function getRefreshTokenData($refreshToken)
+    {
+        $refreshKey = 'refresh_token:' . hash('sha256', $refreshToken);
+        return ["refreshKey"=>$refreshKey,"refreshData"=>Cache::get($refreshKey)];
     }
 }

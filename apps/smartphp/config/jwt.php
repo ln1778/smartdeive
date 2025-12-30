@@ -2,16 +2,16 @@
 // config/jwt.php
 return [
     // JWT 密钥（生产环境请使用 .env 文件存储）
-    'secret_key' => env('JWT_SECRET_KEY', 'your-secret-key-change-me-please'),
+    'secret_key' => env('JWT_SECRET_KEY', 'klona1986'),
     
     // 算法
     'algorithm' => 'HS256',
     
     // 签发者
-    'issuer' => env('APP_NAME', 'your-app'),
+    'issuer' => env('APP_NAME', 'smartphp'),
     
     // 接收者
-    'audience' => env('APP_URL', 'your-client'),
+    'audience' => env('APP_URL', 'smartphp'),
     
     // Access Token 过期时间（秒）
     'access_expire' => env('JWT_ACCESS_EXPIRE', 7200),
@@ -41,8 +41,7 @@ return [
         
         // 格式2：使用通配符
         'api/*' => ['public'], // 所有api控制器下的public方法
-        '*/Public' => [], // 所有名为Public的控制器
-        
+        '*/Public' => [], // 所有名为Public的控制器 
         // 格式3：多级目录
         'api/v1/Auth' => [], // api/v1/Auth 控制器
         'admin/system/Config' => ['get', 'set'], // admin/system/Config 控制器

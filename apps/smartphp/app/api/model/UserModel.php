@@ -4,7 +4,7 @@ namespace app\api\model;
 
 use think\Model;
 
-class Users extends Model
+class UserModel extends Model
 {
     // 设置表名
     protected $name = 'users';

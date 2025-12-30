@@ -2,10 +2,11 @@
 // app/services/LoginService.php
 namespace app\api\services;
  
+ 
 use app\common\JwtService;
 use think\facade\Request;
 use think\facade\Validate;
-use app\api\model\Users;
+use app\api\model\UserModel;
 use think\facade\Cache; 
 
 class LoginService  
@@ -91,19 +92,11 @@ class LoginService
         $refreshToken = Request::param('refresh_token');
 
         if (!$refreshToken) {
-            return json(['code' => 400, 'msg' => '刷新Token不能为空']);
-        }
-
-        // 获取用户信息（需要从refresh token中解析或从数据库获取）
-        $userInfo = $this->getUserInfoFromRefreshToken($refreshToken);
-
-        if (!$userInfo) {
-            return json(['code' => 401, 'msg' => '刷新Token无效']);
-        }
-
-        $result = $this->jwtService->refreshToken($refreshToken, $userInfo);
-
-        return json($result);
+            return ['code' => 400, 'msg' => '刷新Token不能为空'];
+        } 
+        $result = $this->jwtService->refreshToken($refreshToken );
+var_dump($result);
+        return $result;
     }
 
     /**
@@ -139,8 +132,7 @@ class LoginService
         $data = Request::only(['username', 'password']);
 
         $validate = new \app\api\validate\UserValidate;
-        if (!$validate->scene('login')->check($data)) {
-            echo "fgfdg";
+        if (!$validate->scene(name: 'login')->check($data)) { 
             return json([
                 'code' => 400,
                 'msg' => $validate->getError(),
@@ -149,7 +141,7 @@ class LoginService
         }
         try {
             // 查询用户 
-            $user = Users::where('username', $data['username'])
+            $user = UserModel::where('username', $username)->field(['uid','username','created_at','status','role','login_count','nickname','avatar','phone','email'])
                 ->find();
             if (!$user) {
                 return false;
@@ -189,20 +181,7 @@ class LoginService
             FILE_APPEND
         );
     }
-
-    /**
-     * 从刷新Token获取用户信息
-     */
-    protected function getUserInfoFromRefreshToken($refreshToken)
-    {
-        // 这里应该从数据库获取用户信息
-        // 示例：返回模拟数据
-        return [
-            'id' => 1,
-            'username' => 'admin',
-            'role' => 'admin',
-        ];
-    }
+ 
     // 记录登录失败次数
     private function recordLoginFailed($uid)
     {
